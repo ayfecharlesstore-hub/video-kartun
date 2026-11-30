@@ -1,0 +1,71 @@
+name: Render video
+on:
+  push:
+    branches: ["claude/render"]
+    paths: ["render.json"]
+  workflow_dispatch:
+    inputs:
+      composition: { description: "ID komposisi", default: "BridgeShort" }
+      total_frames: { description: "Jumlah frame (30 per detik), harus sama dengan komposisi", default: "2025" }
+      dpr: { description: "1 = penuh, 0.6667 = cepat", default: "1" }
+permissions:
+  contents: read
+env:
+  PARTS: 20
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core
+      - run: npx remotion browser ensure
+      - name: Render potongan
+        env:
+          IN_COMP: ${{ inputs.composition }}
+          IN_TOTAL: ${{ inputs.total_frames }}
+          IN_DPR: ${{ inputs.dpr }}
+          PART: ${{ matrix.part }}
+        run: |
+          mkdir -p out
+          # isian Run workflow didahulukan; saat dipicu push, nilainya diambil dari render.json
+          COMP="${IN_COMP:-$(jq -r .composition render.json)}"
+          TOTAL="${IN_TOTAL:-$(jq -r .total_frames render.json)}"
+          export DPR="${IN_DPR:-$(jq -r .dpr render.json)}"
+          node -e 'const fs=require("fs");const p="voice/words.json";fs.writeFileSync("out/props.json",JSON.stringify({words:fs.existsSync(p)?JSON.parse(fs.readFileSync(p)):[],post:{dpr:Number(process.env.DPR)}}))'
+          A=$(( TOTAL * PART / PARTS )); B=$(( TOTAL * (PART + 1) / PARTS - 1 ))
+          npx remotion render src/index.tsx "$COMP" "out/part-$(printf %02d "$PART").mp4" --frames="$A-$B" --props=out/props.json --codec=h264 --crf=16 --muted --timeout=180000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.part }}
+          path: out/part-*.mp4
+          retention-days: 1
+          if-no-files-found: error
+  merge:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: part-*, path: out, merge-multiple: true }
+      - name: Gabungkan dan pasang suara
+        run: |
+          command -v ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+          for f in out/part-*.mp4; do echo "file '$PWD/$f'"; done > out/list.txt
+          ffmpeg -v error -f concat -safe 0 -i out/list.txt -c copy out/silent.mp4
+          AUDIO=""
+          for f in audio/mix.wav voice/voice.wav; do if [ -f "$f" ]; then AUDIO="$f"; break; fi; done
+          if [ -n "$AUDIO" ]; then
+            ffmpeg -v error -i out/silent.mp4 -i "$AUDIO" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest out/video.mp4
+          else
+            echo "::warning::Tidak ada berkas suara, video tanpa audio"; mv out/silent.mp4 out/video.mp4
+          fi
+      - uses: actions/upload-artifact@v4
+        with: { name: video, path: out/video.mp4, retention-days: 7 }
