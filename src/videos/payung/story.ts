@@ -74,6 +74,12 @@ export const camAt = (t: number): Cam => {
     const d = t - tk;
     if (d >= 0 && d < 0.26) { const e = amp * (1 - d / 0.26) ** 2; p[0] += e * Math.sin(d * 95); p[1] += e * Math.cos(d * 80); }
   }
+  if (s.id === "pulang") {
+    // kamera mengikuti pasangan Nenek (payung) dan Raka yang berjalan: posisi tokoh sama dengan people.ts
+    const w = span(t, tm(56.9), tm(61.1)), cx = lerp(H - 0.6, H + 1.6, w) + 0.3;
+    const z = lerp(5.6, 5.2, clamp01((t - s.t) / Math.max(0.1, end - s.t)));
+    return { p: [cx + 0.01 * Math.sin(t * 1.3), 1.5, z], l: [cx, 1.4, -0.4], fov: 38 };
+  }
   return { p, l, fov: lerp(s.a.fov, b.fov, k) };
 };
 
