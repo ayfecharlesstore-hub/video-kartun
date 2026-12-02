@@ -56,7 +56,7 @@ const farWorld = (far: Batch, ox: number) => {
 };
 const hills = (far: Batch, ox: number) => {
   const hill = new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2);
-  for (const [x, z, rx, ry, m] of [[-55, -78, 42, 11, 0], [8, -112, 55, 9, 1], [62, -72, 38, 10, 0], [-80, 10, 35, 12, 1], [84, 6, 36, 11, 1]])
+  for (const [x, z, rx, ry, m] of [[-55, -78, 42, 11, 0], [8, -112, 55, 9, 1], [62, -72, 38, 10, 0], [-80, 10, 35, 12, 1], [96, -40, 30, 10, 1]])
     far.add(hill, m ? M.bukit2() : M.bukit(), mtx(ox + x, -0.5, z, 0, 0, 0, [rx, ry, rx * 0.7]));
 };
 const trees = (far: Batch, ox: number, list: [number, number, number, string][]) => { for (const [x, z, h, n] of list) prop(far, {}, n, ox + x, 0, z, h); };
