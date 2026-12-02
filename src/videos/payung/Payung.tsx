@@ -11,7 +11,7 @@ import { InkPass, noInkFallback } from "../bridge/ink";
 import { LensBlur } from "../bridge/lensblur";
 import { GradeEffect, GRADES } from "../bridge/grade";
 import { World } from "./world";
-import { FPS, TOTAL, shotAt, clamp01, span, rainAt } from "./story";
+import { FPS, TOTAL, shotAt, clamp01, span, rainAt, tm } from "./story";
 import { LIGHTS } from "./lights";
 
 export const PAYUNG_FRAMES = TOTAL;
@@ -107,9 +107,9 @@ export const PayungShort: React.FC = () => {
   const warm = s.light === "dapur" || s.light === "senja";
   // kilatan hangat saat payung terbuka
   const flashAt = (t0: number, peak: number, dur: number) => { const d = t - t0; return d < -0.08 || d > dur ? 0 : d < 0 ? peak * (1 + d / 0.08) : peak * (1 - d / dur) ** 1.6; };
-  const flash = flashAt(54.9, 0.55, 0.5);
+  const flash = flashAt(tm(54.9), 0.55, 0.5);
   const titleA = span(t, 0.1, 0.45) * (1 - span(t, 2.5, 2.8));
-  const black = Math.max(1 - clamp01(t / 0.35), span(t, 60.45, 61.1));
+  const black = Math.max(1 - clamp01(t / 0.35), span(t, tm(60.45), tm(61.1)));
   return (
     <AbsoluteFill style={{ background: "#2a1c26" }}>
       <AbsoluteFill>
