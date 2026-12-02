@@ -20,6 +20,10 @@ export type Outfit = {
   build?: Build;
   /** warna bintik kain (batik) pada rok */
   pattern?: string;
+  /** warna bingkai kacamata */
+  glasses?: string;
+  /** warna celemek (menutup badan depan) */
+  apron?: string;
 };
 type P2 = [number, number];
 
@@ -311,7 +315,7 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
 /** face v2 (front / 3-4). u = 1 % of the head path width W. Eyes 26u apart on the centre line, brows 20u up, mouth 20u
  *  down, everything slid toward the facing side. No blush, no catchlights. */
 const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing: number, look: number, lid: number, brim: boolean,
-  skin: string, moustache?: string, stout = false) => {
+  skin: string, moustache?: string, stout = false, glasses?: string) => {
   const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
   const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
   for (const side of [-1, 1]) {
@@ -321,6 +325,11 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
     const [dI, dO] = F.brow, by = ey - (brim ? 17 : 20) * u;
     if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
     else taper(p, [x - side * 8.5 * u, by + dI * u], [x + side * 8.5 * u, by + dO * u], 5 * u, 2.5 * u);
+  }
+  if (glasses) { // kacamata bulat: dua lingkaran dan jembatan
+    for (const side of [-1, 1]) p.ell(fx + side * ex, ey, 10.5 * u, 9.5 * u, null, 0);
+    for (const side of [-1, 1]) p.arc(fx + side * ex, ey, 10.5 * u, 9.5 * u, 0, 360, 2.4 * u, glasses);
+    p.stroke([[fx - ex + 10.5 * u, ey - 1 * u], [fx + ex - 10.5 * u, ey - 1 * u]], 2.2 * u, glasses);
   }
   const mx = cx + 8 * u * facing, my = cy + 20 * u;
   mouth(p, F.mouth, mx, my, u);
@@ -354,6 +363,24 @@ const hatBehind = (p: Pen, o: Outfit, H: Blob, cx: number, hc: number, light: nu
     p.dot(bx - H.a * 0.22, by - H.b * 0.26, H.a * 0.085, INK); p.dot(bx - H.a * 0.22, by - H.b * 0.26, H.a * 0.06, "#e8c45a");
     return;
   }
+  if (o.hat === "kuncir") { // kuncir kuda: ikat di belakang kepala, ekor menjuntai
+    const bx = cx - H.a * 0.88, by = hc - H.b * 0.5, a = H.a;
+    p.poly([[bx, by - 0.1 * a], [bx - 0.28 * a, by + 0.1 * a], [bx - 0.5 * a, by + 0.7 * a], [bx - 0.36 * a, by + 1.2 * a], [bx - 0.12 * a, by + 0.8 * a], [bx + 0.05 * a, by + 0.3 * a]], o.hair!, ow * 0.85);
+    p.dot(bx, by, a * 0.1, INK); p.dot(bx, by, a * 0.065, "#e0453c");
+    return;
+  }
+  if (o.hat === "panjang") { // rambut panjang sampai bahu
+    const bb = blobPts(cx, hc + H.b * 0.55, { ...H, a: H.a * 1.12, b: H.b * 1.5, asym: 0, egg: 0.1, rot: 0, seed: H.seed + 3 });
+    p.shadedFill(bb, o.hair!, mul(o.hair!, SH_FELT), light, H.a * 1.2);
+    p.inkRing(bb, ow * 0.85, thick);
+    return;
+  }
+  if (o.hat === "keriting") { // awan rambut keriting
+    const bb = blobPts(cx, hc - H.b * 0.1, { ...H, a: H.a * 1.34, b: H.b * 1.22, asym: 0, egg: 0.06, rot: 0, noise: 0.03, seed: H.seed + 3 });
+    p.shadedFill(bb, o.hair!, mul(o.hair!, SH_FELT), light, H.a * 1.3);
+    p.inkRing(bb, ow * 0.85, thick);
+    return;
+  }
   if (o.hat === "kerudung") {
     const col = o.cap!, bb = blobPts(cx - (side ? H.a * 0.1 : 0), hc + H.b * 0.28, { ...H, a: H.a * 1.24, b: H.b * 1.46, asym: 0, egg: 0.16, rot: 0, seed: H.seed + 3 });
     p.shadedFill(bb, col, mul(col, SH_CLOTH), light, H.a * 1.3);
@@ -370,6 +397,14 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
   const W = 2 * H.a, HH = 2 * H.b, u = W / 100, crown = hc - H.b, ow = 0.85 * 5 * u;
   const a = H.rot + rad(4 * (rnd(seed, 20) - 0.5)); // tilt with the head, +-2 deg extra
   const R = (pts: P2[]) => rotPts(pts, a, cx, hc);
+  if (o.hat === "kuncir" || o.hat === "panjang" || o.hat === "keriting") {
+    hatOn(p, { ...o, hat: "hair" }, hp, H, cx, hc, light, seed, facing, side);
+    if (o.hat === "keriting") for (let i = 0; i < 7; i++) {
+      const t = Math.PI * (1.12 + (0.76 * i) / 6), r = (i % 2 ? 0.2 : 0.26) * H.a;
+      p.ell(cx + Math.cos(t) * H.a * 1.04, hc + Math.sin(t) * H.b * 1.0 + 0.08 * HH, r, r, o.hair!, ow * 0.8);
+    }
+    return;
+  }
   const sag = (yb: number, wb: number): P2[] => {
     const base: P2[] = [];
     for (let i = 0; i <= 12; i++) { const t = i / 12; base.push([cx + wb * (2 * t - 1), yb + 3 * u * (1 - (2 * t - 1) ** 2)]); }
@@ -476,7 +511,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
 // ---------------- bodies ----------------
 export type Arms = [P2[], P2[]];
 /** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck) */
-export type Prop = null | "icecream" | "shako" | "glass" | "cloth" | ["hammer", number];
+export type Prop = null | "icecream" | "shako" | "glass" | "cloth" | ["hammer", number] | "payung" | "payung_buka";
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -563,6 +598,12 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const T: Blob = { a: ((Bd.tw / 2) * W) / 1.06, b: 0.5 * (torsoBot - (chin - 0.25 * HH)), nTop: 2.2, nBot: 2.6, egg: o.build === "stout" ? 0.17 : 0.12,
     asym: 0.04 * facing, rot: 0, noise: 0.006, seed: seed + 7 };
   const tcx = 300 + 3 * u * facing, tcy = torsoBot - T.b, tp = blobPts(tcx, tcy, T);
+  const apronShape = () => {
+    const top = chin + 0.3 * HH, c = o.apron!;
+    p.poly([[tcx - 0.5 * T.a, top], [tcx + 0.5 * T.a, top], [tcx + 0.8 * W, sole], [tcx - 0.8 * W, sole]], c, ow * 0.6);
+    for (const s2 of [-1, 1]) p.stroke([[tcx + s2 * 0.5 * T.a, top], [tcx + s2 * 0.62 * T.a, chin + 0.04 * HH]], 2.4 * u, shade(c, 0.7));
+    p.poly([[tcx - 0.3 * T.a, top + 0.34 * HH], [tcx + 0.3 * T.a, top + 0.34 * HH], [tcx + 0.3 * T.a, top + 0.62 * HH], [tcx - 0.3 * T.a, top + 0.62 * HH]], shade(c, 0.88), ow * 0.35);
+  };
   const sh = (side: number): P2 => [tcx + side * 0.85 * T.a, chin + 0.12 * HH];
   const hang = (side: number, fwd: number): [P2, P2, P2] => {
     const S = sh(side), ex = tcx + side * (1.12 * T.a + 4 * u);
@@ -586,6 +627,12 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else if (wave !== undefined) {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.1 * T.a + 10 * u + 3 * u * wave, S[1] - 0.22 * HH], [tcx + 1.18 * T.a + 16 * u + 12 * u * wave, S[1] - 0.6 * HH]], front: false });
+    } else if (prop === "payung") {
+      const S = sh(1);
+      arms.push({ pts: [S, [tcx + 1.1 * T.a + 6 * u, S[1] + 0.42 * HH], [tcx + 0.95 * T.a + 12 * u, S[1] + 0.46 * HH]], front: true });
+    } else if (prop === "payung_buka") {
+      const S = sh(1);
+      arms.push({ pts: [S, [tcx + 1.25 * T.a + 12 * u, S[1] - 0.05 * HH], [tcx + 1.38 * T.a + 10 * u, chin - 0.22 * HH]], front: true });
     } else if (prop === "icecream") {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.05 * T.a + 4 * u, S[1] + 0.45 * HH], [tcx + 0.5 * T.a, S[1] + 0.4 * HH]], front: true });
@@ -621,6 +668,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     const dp = blobPts(300, sole - 0.35 * HH - D.b, D);
     p.gradFill(dp, o.dress!, mul(o.dress!, SH_CLOTH), light);
     if (o.pattern) p.clip(dp, () => { for (let r = 0; r < 12; r++) for (let c = -6; c <= 6; c++) p.dot(300 + c * 20 * u + (r % 2) * 10 * u, torsoBot - 0.1 * HH + r * 15 * u, 2.4 * u, o.pattern!); });
+    if (o.apron) p.clip(dp, apronShape);
     p.inkRing(dp, ow, thick);
     const Sw: Blob = { a: 0.37 * W, b: 0.3 * HH, nTop: 2.2, nBot: 2.4, egg: 0.1, asym: 0, rot: 0, noise: 0.006, seed: seed + 8 };
     const sp = blobPts(300, chin + 0.12 * HH, Sw);
@@ -642,6 +690,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       }
     });
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }
+    if (o.apron) p.clip(tp, apronShape);
     p.inkRing(tp, ow, thick);
   }
   if (mode === "chair" && o.dress) { // pangkuan dan kain sampai mata kaki
@@ -668,6 +717,16 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       p.poly(Rh([[hx - 12 * u, hy - 58 * u], [hx + 20 * u, hy - 58 * u], [hx + 20 * u, hy - 42 * u], [hx - 12 * u, hy - 42 * u]]), "#7d848c", 2.2 * u);
       p.dot(hx, hy, 5.5 * u);
     }
+  }
+  if (prop === "payung") { // payung hijau tertutup, ujung ke atas miring
+    const [hx, hy] = arms[1].pts[2], base: P2 = [hx, hy + 0.1 * HH], L = 1.45 * HH, ang = rad(16);
+    const tip: P2 = [hx + Math.sin(ang) * L, base[1] - Math.cos(ang) * L];
+    p.band([base, tip], "#8a5a34", 3.4 * u, 1.2 * u, "round");
+    p.band([lerp2(base, tip, 0.3), lerp2(base, tip, 0.96)], "#2f9a5a", 13 * u, 1.8 * u, "round");
+    p.band([lerp2(base, tip, 0.5), lerp2(base, tip, 0.56)], "#e8d9a0", 14.5 * u, 1.2 * u);
+    p.band([[hx, hy + 0.02 * HH], [hx, hy + 0.22 * HH]], "#6a3f22", 5 * u, 1.4 * u, "round");
+    p.arc(hx - 6.5 * u, hy + 0.22 * HH, 6.5 * u, 6 * u, 0, 180, 4.5 * u, "#6a3f22");
+    p.dot(hx, hy, 5.5 * u);
   }
   if (prop === "cloth") { // lap di tangan kiri layar
     const [hx, hy] = arms[0].pts[2];
@@ -696,8 +755,25 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
-  const brim = !!o.hat && !["hair", "bonnet", "cap", "sanggul", "peci", "kerudung"].includes(o.hat);
-  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout");
+  const brim = !!o.hat && !["hair", "bonnet", "cap", "sanggul", "peci", "kerudung", "kuncir", "panjang", "keriting"].includes(o.hat);
+  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", o.glasses);
+  if (prop === "payung_buka") { // kubah payung di atas kepala, gagang ke tangan
+    p.rot = null;
+    const [hx, hy] = arms[1].pts[2], R = 205, cxd = 300 + 0.5 * (hx - 300), rim = crown - 0.12 * HH, ap = rim - 0.62 * HH;
+    p.band([[hx, hy], [cxd + 6 * u, ap + 0.2 * HH]], "#8a5a34", 3.6 * u, 1.2 * u, "round");
+    const dome: P2[] = [];
+    for (let i = 0; i <= 40; i++) { const t = Math.PI * (1 + i / 40); dome.push([cxd + Math.cos(t) * R, rim + Math.sin(t) * (rim - ap)]); }
+    const sc = 5;
+    for (let k = sc; k >= 1; k--) for (let i = 0; i <= 8; i++) {
+      const x = cxd - R + (2 * R * (k - i / 8)) / sc;
+      dome.push([x, rim + 14 * u * Math.sin(Math.PI * (i / 8))]);
+    }
+    p.shadedFill(dome, "#2f9a5a", "#1f6b3e", light, R, 0.35);
+    p.clip(dome, () => { for (let k = 1; k < sc; k++) p.stroke([[cxd, ap], [cxd - R + (2 * R * k) / sc, rim + 6 * u]], 1.6 * u, "#1b5a35"); });
+    p.poly(dome, null, ow);
+    p.dot(cxd, ap - 2 * u, 3.6 * u);
+    p.dot(hx, hy, 5.5 * u);
+  }
   p.rot = A ? [rad(A), 300, hipY] : null;
   for (const a of over) drawArm(a);
   p.rot = null;
@@ -821,7 +897,7 @@ export const bodySide = (p: Pen, o: Outfit, opts: SideOpts) => {
   p.shadedFill(hp, skin, mul(skin, SH_SKIN), light, H.a);
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, hx, hc, light, seed, 1, true);
-  const brim = !!o.hat && o.hat !== "hair" && o.hat !== "bonnet" && o.hat !== "cap";
+  const brim = !!o.hat && !["hair", "bonnet", "cap", "kuncir", "panjang", "keriting"].includes(o.hat);
   faceSide(p, hx, hc, W, expr, lid, brim, skin, o.moustache, o.build === "stout");
   p.rot = null;
 };
