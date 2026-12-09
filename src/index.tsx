@@ -6,6 +6,8 @@ import { JamShort, JAM_FRAMES } from "./videos/jam/Jam";
 import { PayungShort, PAYUNG_FRAMES } from "./videos/payung/Payung";
 import { KelapaShort, KELAPA_FRAMES } from "./videos/kelapa/Kelapa";
 import { MenaraShort, MENARA_FRAMES } from "./videos/menara/Menara";
+import { BatuShort, BATU_FRAMES } from "./videos/batu/Batu";
+import { MenaraReal, MenaraRealKlip, MenaraGabung, MenaraGabungLembut, REAL_FRAMES, KLIP_FRAMES } from "./videos/menara/real";
 import { Captions, Word } from "./captions/Captions";
 
 const Demo: React.FC<{ words: Word[] }> = ({ words }) => (<><BridgeShort /><Captions words={words} /></>);
@@ -28,6 +30,11 @@ const Menara: React.FC<{ words: Word[] }> = ({ words }) => (<><MenaraShort /><Ca
 
 const Root: React.FC = () => (
   <>
+    <Composition id="BatuShort" component={BatuShort} durationInFrames={BATU_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="MenaraGabungLembut" component={MenaraGabungLembut} durationInFrames={6} fps={30} width={1080} height={1920} />
+    <Composition id="MenaraGabung" component={MenaraGabung} durationInFrames={6} fps={30} width={1080} height={1920} />
+    <Composition id="MenaraRealKlip" component={MenaraRealKlip} durationInFrames={KLIP_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="MenaraReal" component={MenaraReal} durationInFrames={REAL_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MenaraShort" component={Menara} defaultProps={{ words: [] as Word[] }} durationInFrames={MENARA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="KelapaShort" component={Kelapa} defaultProps={{ words: [] as Word[] }} durationInFrames={KELAPA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="PayungShort" component={Payung} defaultProps={{ words: [] as Word[] }} durationInFrames={PAYUNG_FRAMES} fps={30} width={1080} height={1920} />
