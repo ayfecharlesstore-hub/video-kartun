@@ -26,11 +26,13 @@ const KEYK = /^(pohon|kelapa|tabungan|koin|lubang|kakek|keajaiban|kosong|nisa|ra
 const Kelapa: React.FC<{ words: Word[] }> = ({ words }) => (<><KelapaShort /><Captions words={words.map((w) => ({ ...w, key: KEYK.test(w.w) }))} /></>);
 
 const KEYM = /^(menara|lampu|kakek|kabut|laut|perahu|pulang|ayahku|komentar|namanya|dermaga|sendirian)/i;
+const KEYB = /bagas|batu|nenek|sumi|ember|nama|huruf|kering|air|ayam|rindu|namaku/i;
+const BatuCap: React.FC<{ words: Word[] }> = ({ words }) => (<><BatuShort /><Captions words={words.map((w) => ({ ...w, key: KEYB.test(w.w) }))} /></>);
 const Menara: React.FC<{ words: Word[] }> = ({ words }) => (<><MenaraShort /><Captions words={words.map((w) => ({ ...w, key: KEYM.test(w.w) }))} /></>);
 
 const Root: React.FC = () => (
   <>
-    <Composition id="BatuShort" component={BatuShort} durationInFrames={BATU_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="BatuShort" component={BatuCap} defaultProps={{ words: [] as Word[] }} durationInFrames={BATU_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MenaraGabungLembut" component={MenaraGabungLembut} durationInFrames={6} fps={30} width={1080} height={1920} />
     <Composition id="MenaraGabung" component={MenaraGabung} durationInFrames={6} fps={30} width={1080} height={1920} />
     <Composition id="MenaraRealKlip" component={MenaraRealKlip} durationInFrames={KLIP_FRAMES} fps={30} width={1080} height={1920} />
