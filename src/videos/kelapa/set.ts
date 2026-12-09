@@ -7,7 +7,7 @@ import { kayu, tegel, tembok, aspal, tanah } from "../teh/paint";
 import { batang, daunKelapa, airSungai, papanTulis, dindingKelas, papanBengkel, poster } from "./paint";
 import { OXK, OXS, OXB, OXD, OXT, TREE, HOLE, V3 } from "./story";
 
-const M = {
+export const M = {
   grass: () => lam("klGrass", () => ({ map: grassHD() })),
   tanah: () => lam("klTanahM", () => ({ map: tanah() })),
   aspal: () => lam("klAspalM", () => ({ map: aspal() })),
@@ -45,29 +45,29 @@ const M = {
   pot: () => lam("klPot", () => ({ color: "#b8603f" })),
   daun: () => lam("klDaunBola", () => ({ color: "#4f9a3c" })),
 };
-const daun = (col: string) => lam("klDaunM" + col, () => ({ map: daunKelapa(col), alphaTest: 0.5, side: THREE.DoubleSide }));
+export const daun = (col: string) => lam("klDaunM" + col, () => ({ map: daunKelapa(col), alphaTest: 0.5, side: THREE.DoubleSide }));
 
-const box = (b: Batch, mat: THREE.Material, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, tile = 1) =>
+export const box = (b: Batch, mat: THREE.Material, x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, tile = 1) =>
   b.add(boxGeo(V(x0, y0, z0), V(x1, y1, z1), tile, true), mat);
-const mtx = (x: number, y: number, z: number, rx = 0, ry = 0, rz = 0, s: V3 = [1, 1, 1]) =>
+export const mtx = (x: number, y: number, z: number, rx = 0, ry = 0, rz = 0, s: V3 = [1, 1, 1]) =>
   new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, "YXZ")), V(...s));
-const flat = (x0: number, x1: number, z0: number, z1: number, y: number, tile: number) =>
+export const flat = (x0: number, x1: number, z0: number, z1: number, y: number, tile: number) =>
   quad(V(x0, y, z1), V(x1, y, z1), V(x1, y, z0), V(x0, y, z0), (x1 - x0) / tile, (z1 - z0) / tile);
-const ball = new THREE.SphereGeometry(1, 14, 10);
-const cyl = new THREE.CylinderGeometry(1, 1, 1, 14);
+export const ball = new THREE.SphereGeometry(1, 14, 10);
+export const cyl = new THREE.CylinderGeometry(1, 1, 1, 14);
 const UP = V(0, 1, 0);
 /** batang silinder dari titik a ke b */
-const rod = (b: Batch, mat: THREE.Material, a: V3, c: V3, r: number) => {
+export const rod = (b: Batch, mat: THREE.Material, a: V3, c: V3, r: number) => {
   const A = V(...a), C = V(...c), d = C.clone().sub(A), len = d.length();
   const q = new THREE.Quaternion().setFromUnitVectors(UP, d.normalize());
   b.add(cyl, mat, new THREE.Matrix4().compose(A.clone().add(C).multiplyScalar(0.5), q, V(r, len, r)));
 };
-const hills = (far: Batch, ox: number, oz = 0) => {
+export const hills = (far: Batch, ox: number, oz = 0) => {
   const hill = new THREE.SphereGeometry(1, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2);
   for (const [x, z, rx, ry, m] of [[-55, -88, 42, 13, 0], [8, -120, 55, 11, 1], [62, -82, 38, 12, 0], [-90, -40, 30, 10, 1], [96, -50, 30, 10, 1]])
     far.add(hill, m ? M.bukit2() : M.bukit(), mtx(ox + x, -0.5, oz + z, 0, 0, 0, [rx, ry, rx * 0.7]));
 };
-const trees = (far: Batch, ox: number, list: [number, number, number, string][]) => { for (const [x, z, h, n] of list) prop(far, {}, n, ox + x, 0, z, h); };
+export const trees = (far: Batch, ox: number, list: [number, number, number, string][]) => { for (const [x, z, h, n] of list) prop(far, {}, n, ox + x, 0, z, h); };
 
 // ---------------- pohon kelapa ----------------
 /** x batang pada ketinggian y (lengkung ke +x dan +z sedikit) */
@@ -75,7 +75,7 @@ export const trunkAt = (h: number, lean: number, a: number, y: number): [number,
   const k = lean * (y / h) ** 2;
   return [k * Math.cos(a), k * Math.sin(a)];
 };
-const palm = (b: Batch, leaf: Batch, x: number, z: number, h: number, seed: number, lean = 0.6, nFr = 9, hole = false) => {
+export const palm = (b: Batch, leaf: Batch, x: number, z: number, h: number, seed: number, lean = 0.6, nFr = 9, hole = false) => {
   const a = seed * 2.39, n = Math.max(6, Math.round(h * 2)), r0 = Math.min(0.21, 0.05 + 0.022 * h);
   for (let i = 0; i < n; i++) {
     const y = (i + 0.5) * (h / n), [dx, dz] = trunkAt(h, lean, a, y), r = r0 * (1 - 0.32 * (i / n)) * (i === 0 ? 1.15 : 1);
@@ -105,7 +105,7 @@ const palm = (b: Batch, leaf: Batch, x: number, z: number, h: number, seed: numb
     b.add(cyl, M.lubang(), mtx(x + hx, HOLE[1] - 0.004, z + hz + r * 0.97 + 0.012, Math.PI / 2, 0, 0, [0.07, 0.012, 0.056]));
   }
 };
-const bush = (b: Batch, x: number, z: number, s: number) => {
+export const bush = (b: Batch, x: number, z: number, s: number) => {
   for (const [dx, dy, r] of [[0, 0.3, 0.45], [-0.35, 0.22, 0.35], [0.35, 0.2, 0.32], [0.1, 0.55, 0.3]]) b.add(ball, M.daun(), mtx(x + dx * s, dy * s, z, 0, 0, 0, [r * s, r * s * 0.85, r * s]));
 };
 

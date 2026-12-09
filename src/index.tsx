@@ -5,6 +5,7 @@ import { TehShort, TEH_FRAMES } from "./videos/teh/Teh";
 import { JamShort, JAM_FRAMES } from "./videos/jam/Jam";
 import { PayungShort, PAYUNG_FRAMES } from "./videos/payung/Payung";
 import { KelapaShort, KELAPA_FRAMES } from "./videos/kelapa/Kelapa";
+import { MenaraShort, MENARA_FRAMES } from "./videos/menara/Menara";
 import { Captions, Word } from "./captions/Captions";
 
 const Demo: React.FC<{ words: Word[] }> = ({ words }) => (<><BridgeShort /><Captions words={words} /></>);
@@ -22,8 +23,12 @@ const Payung: React.FC<{ words: Word[] }> = ({ words }) => (<><PayungShort /><Ca
 const KEYK = /^(pohon|kelapa|tabungan|koin|lubang|kakek|keajaiban|kosong|nisa|rafi|sepeda|penjaga)/i;
 const Kelapa: React.FC<{ words: Word[] }> = ({ words }) => (<><KelapaShort /><Captions words={words.map((w) => ({ ...w, key: KEYK.test(w.w) }))} /></>);
 
+const KEYM = /^(menara|lampu|kakek|kabut|laut|perahu|pulang|ayahku|komentar|namanya|dermaga|sendirian)/i;
+const Menara: React.FC<{ words: Word[] }> = ({ words }) => (<><MenaraShort /><Captions words={words.map((w) => ({ ...w, key: KEYM.test(w.w) }))} /></>);
+
 const Root: React.FC = () => (
   <>
+    <Composition id="MenaraShort" component={Menara} defaultProps={{ words: [] as Word[] }} durationInFrames={MENARA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="KelapaShort" component={Kelapa} defaultProps={{ words: [] as Word[] }} durationInFrames={KELAPA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="PayungShort" component={Payung} defaultProps={{ words: [] as Word[] }} durationInFrames={PAYUNG_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="JamShort" component={Jam} defaultProps={{ words: [] as Word[] }} durationInFrames={JAM_FRAMES} fps={30} width={1080} height={1920} />
