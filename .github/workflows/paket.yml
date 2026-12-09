@@ -1,0 +1,29 @@
+name: Paket ulang video + metadata
+# Membuat zip baru berisi video dari run render yang sudah selesai dan metadata dari paket.json, tanpa render ulang.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: "ID run render yang videonya diambil", required: true }
+      artifact: { description: "Nama artefak video di run itu", default: "video" }
+permissions:
+  contents: read
+  actions: read
+jobs:
+  paket:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: "${{ inputs.artifact }}", path: out/asal, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - name: Satukan video dan metadata
+        id: paket
+        run: |
+          TITLE="$(jq -r '.title // "video"' paket.json)"
+          META="$(jq -r '.metadata // ""' paket.json)"
+          mkdir -p out/paket
+          mv "$(ls out/asal/*.mp4 | head -1)" "out/paket/$TITLE.mp4"
+          if [ -n "$META" ] && [ -f "$META" ]; then cp "$META" out/paket/; else echo "::warning::Metadata belum ada"; fi
+          echo "name=$TITLE" >> "$GITHUB_OUTPUT"
+          ls -la out/paket
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ steps.paket.outputs.name }}", path: out/paket/, retention-days: 7 }

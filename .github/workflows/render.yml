@@ -67,5 +67,16 @@ jobs:
           else
             echo "::warning::Tidak ada berkas suara, video tanpa audio"; mv out/silent.mp4 out/video.mp4
           fi
+      - name: Satukan video dan metadata
+        id: paket
+        run: |
+          # paket.json (bukan render.json, supaya tidak memicu render) berisi "title" (nama zip dan video) dan "metadata" (berkas .txt judul, deskripsi, hashtag)
+          TITLE="$(jq -r '.title // "video"' paket.json)"
+          META="$(jq -r '.metadata // ""' paket.json)"
+          mkdir -p out/paket
+          mv out/video.mp4 "out/paket/$TITLE.mp4"
+          if [ -n "$META" ] && [ -f "$META" ]; then cp "$META" out/paket/; else echo "::warning::Metadata belum ada, zip hanya berisi video"; fi
+          echo "name=$TITLE" >> "$GITHUB_OUTPUT"
+          ls -la out/paket
       - uses: actions/upload-artifact@v4
-        with: { name: video, path: out/video.mp4, retention-days: 7 }
+        with: { name: "${{ steps.paket.outputs.name }}", path: out/paket/, retention-days: 7 }
