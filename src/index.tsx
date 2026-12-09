@@ -7,6 +7,8 @@ import { PayungShort, PAYUNG_FRAMES } from "./videos/payung/Payung";
 import { KelapaShort, KELAPA_FRAMES } from "./videos/kelapa/Kelapa";
 import { MenaraShort, MENARA_FRAMES } from "./videos/menara/Menara";
 import { BatuShort, BATU_FRAMES } from "./videos/batu/Batu";
+import { SelokanShort, SELOKAN_FRAMES } from "./videos/batu/Selokan";
+import { SeltoonShort, SELTOON_FRAMES } from "./videos/seltoon/SelToon";
 import { MenaraReal, MenaraRealKlip, MenaraGabung, MenaraGabungLembut, REAL_FRAMES, KLIP_FRAMES } from "./videos/menara/real";
 import { Captions, Word } from "./captions/Captions";
 
@@ -28,10 +30,15 @@ const Kelapa: React.FC<{ words: Word[] }> = ({ words }) => (<><KelapaShort /><Ca
 const KEYM = /^(menara|lampu|kakek|kabut|laut|perahu|pulang|ayahku|komentar|namanya|dermaga|sendirian)/i;
 const KEYB = /bagas|batu|nenek|sumi|ember|nama|huruf|kering|air|ayam|rindu|namaku/i;
 const BatuCap: React.FC<{ words: Word[] }> = ({ words }) => (<><BatuShort /><Captions words={words.map((w) => ({ ...w, key: KEYB.test(w.w) }))} /></>);
+const KEYS = /selokan|surat|perahu|laras|kertas|rindu|ibu|pulanglah|juara|alamat|ponsel|foto/i;
+const SelokanCap: React.FC<{ words: Word[] }> = ({ words }) => (<><SelokanShort /><Captions words={words.map((w) => ({ ...w, key: KEYS.test(w.w) }))} /></>);
+const SeltoonCap: React.FC<{ words: Word[] }> = ({ words }) => (<><SeltoonShort /><Captions words={words.map((w) => ({ ...w, key: KEYS.test(w.w) }))} /></>);
 const Menara: React.FC<{ words: Word[] }> = ({ words }) => (<><MenaraShort /><Captions words={words.map((w) => ({ ...w, key: KEYM.test(w.w) }))} /></>);
 
 const Root: React.FC = () => (
   <>
+    <Composition id="SeltoonShort" component={SeltoonCap} defaultProps={{ words: [] as Word[] }} durationInFrames={SELTOON_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="SelokanShort" component={SelokanCap} defaultProps={{ words: [] as Word[] }} durationInFrames={SELOKAN_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="BatuShort" component={BatuCap} defaultProps={{ words: [] as Word[] }} durationInFrames={BATU_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MenaraGabungLembut" component={MenaraGabungLembut} durationInFrames={6} fps={30} width={1080} height={1920} />
     <Composition id="MenaraGabung" component={MenaraGabung} durationInFrames={6} fps={30} width={1080} height={1920} />
