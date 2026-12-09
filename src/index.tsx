@@ -4,6 +4,7 @@ import { BridgeShort, BRIDGE_FRAMES } from "./videos/bridge/Bridge";
 import { TehShort, TEH_FRAMES } from "./videos/teh/Teh";
 import { JamShort, JAM_FRAMES } from "./videos/jam/Jam";
 import { PayungShort, PAYUNG_FRAMES } from "./videos/payung/Payung";
+import { KelapaShort, KELAPA_FRAMES } from "./videos/kelapa/Kelapa";
 import { Captions, Word } from "./captions/Captions";
 
 const Demo: React.FC<{ words: Word[] }> = ({ words }) => (<><BridgeShort /><Captions words={words} /></>);
@@ -18,8 +19,12 @@ const Jam: React.FC<{ words: Word[] }> = ({ words }) => (<><JamShort /><Captions
 const KEYP = /^(payung|hijau|nenek|kakek|berdua|dibuka|terbuka|basah|klik|rusak)/i;
 const Payung: React.FC<{ words: Word[] }> = ({ words }) => (<><PayungShort /><Captions words={words.map((w) => ({ ...w, key: KEYP.test(w.w) }))} /></>);
 
+const KEYK = /^(pohon|kelapa|tabungan|koin|lubang|kakek|keajaiban|kosong|nisa|rafi|sepeda|penjaga)/i;
+const Kelapa: React.FC<{ words: Word[] }> = ({ words }) => (<><KelapaShort /><Captions words={words.map((w) => ({ ...w, key: KEYK.test(w.w) }))} /></>);
+
 const Root: React.FC = () => (
   <>
+    <Composition id="KelapaShort" component={Kelapa} defaultProps={{ words: [] as Word[] }} durationInFrames={KELAPA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="PayungShort" component={Payung} defaultProps={{ words: [] as Word[] }} durationInFrames={PAYUNG_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="JamShort" component={Jam} defaultProps={{ words: [] as Word[] }} durationInFrames={JAM_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="TehShort" component={Teh} defaultProps={{ words: [] as Word[] }} durationInFrames={TEH_FRAMES} fps={30} width={1080} height={1920} />

@@ -1,1028 +1,1208 @@
 [
  {
-  "word": "Nenekku",
-  "start": 0.12,
-  "end": 0.6,
-  "match": 0.86,
-  "w": "Nenekku",
-  "s": 0.12,
-  "e": 0.6
- },
- {
-  "word": "selalu",
-  "start": 0.7,
-  "end": 1.26,
-  "match": 1.0,
-  "w": "selalu",
-  "s": 0.7,
-  "e": 1.26
- },
- {
-  "word": "membawa",
-  "start": 1.3,
-  "end": 1.64,
-  "match": 1.0,
-  "w": "membawa",
-  "s": 1.3,
-  "e": 1.64
- },
- {
-  "word": "payung",
-  "start": 1.68,
-  "end": 1.94,
-  "match": 1.0,
-  "w": "payung",
-  "s": 1.68,
-  "e": 1.94
- },
- {
-  "word": "hijau.",
-  "start": 1.94,
-  "end": 2.32,
-  "match": 1.0,
-  "w": "hijau.",
-  "s": 1.94,
-  "e": 2.32
- },
- {
-  "word": "Anehnya,",
-  "start": 2.92,
-  "end": 3.5,
-  "match": 1.0,
-  "w": "Anehnya,",
-  "s": 2.92,
-  "e": 3.5
- },
- {
-  "word": "payung",
-  "start": 4.04,
-  "end": 4.32,
-  "match": 1.0,
-  "w": "payung",
-  "s": 4.04,
-  "e": 4.32
- },
- {
-  "word": "itu",
-  "start": 4.36,
-  "end": 4.5,
-  "match": 1.0,
-  "w": "itu",
-  "s": 4.36,
-  "e": 4.5
- },
- {
-  "word": "tidak",
-  "start": 4.54,
-  "end": 4.74,
-  "match": 1.0,
-  "w": "tidak",
-  "s": 4.54,
-  "e": 4.74
- },
- {
-  "word": "pernah",
-  "start": 4.74,
-  "end": 5.0,
-  "match": 1.0,
-  "w": "pernah",
-  "s": 4.74,
-  "e": 5.0
- },
- {
-  "word": "dibuka.",
-  "start": 5.02,
-  "end": 5.48,
-  "match": 1.0,
-  "w": "dibuka.",
-  "s": 5.02,
-  "e": 5.48
- },
- {
   "word": "Di",
-  "start": 6.38,
-  "end": 6.48,
+  "start": 0.16,
+  "end": 0.26,
   "match": 1.0,
   "w": "Di",
-  "s": 6.38,
-  "e": 6.48
+  "s": 0.16,
+  "e": 0.26
  },
  {
-  "word": "pasar,",
-  "start": 6.52,
-  "end": 6.94,
+  "word": "kampung",
+  "start": 0.32,
+  "end": 0.7,
   "match": 1.0,
-  "w": "pasar,",
-  "s": 6.52,
-  "e": 6.94
+  "w": "kampung",
+  "s": 0.32,
+  "e": 0.7
  },
  {
-  "word": "hujan",
-  "start": 7.18,
-  "end": 7.54,
+  "word": "kami,",
+  "start": 0.78,
+  "end": 1.08,
   "match": 1.0,
-  "w": "hujan",
-  "s": 7.18,
-  "e": 7.54
+  "w": "kami,",
+  "s": 0.78,
+  "e": 1.08
  },
  {
-  "word": "turun",
-  "start": 7.56,
-  "end": 7.78,
+  "word": "ada",
+  "start": 1.86,
+  "end": 2.1,
   "match": 1.0,
-  "w": "turun",
-  "s": 7.56,
-  "e": 7.78
+  "w": "ada",
+  "s": 1.86,
+  "e": 2.1
  },
  {
-  "word": "deras.",
-  "start": 7.8,
-  "end": 8.16,
+  "word": "pohon",
+  "start": 2.16,
+  "end": 2.42,
   "match": 1.0,
-  "w": "deras.",
-  "s": 7.8,
-  "e": 8.16
+  "w": "pohon",
+  "s": 2.16,
+  "e": 2.42
  },
  {
-  "word": "\"Bu",
-  "start": 8.86,
-  "end": 8.96,
+  "word": "kelapa",
+  "start": 2.46,
+  "end": 2.88,
   "match": 1.0,
-  "w": "\"Bu",
-  "s": 8.86,
-  "e": 8.96
+  "w": "kelapa",
+  "s": 2.46,
+  "e": 2.88
  },
  {
-  "word": "Sumi,",
-  "start": 9.02,
-  "end": 9.4,
+  "word": "yang",
+  "start": 3.04,
+  "end": 3.2,
   "match": 1.0,
-  "w": "Sumi,",
-  "s": 9.02,
-  "e": 9.4
+  "w": "yang",
+  "s": 3.04,
+  "e": 3.2
  },
  {
-  "word": "payungnya",
-  "start": 9.78,
-  "end": 10.16,
-  "match": 0.78,
-  "w": "payungnya",
-  "s": 9.78,
-  "e": 10.16
- },
- {
-  "word": "dibuka",
-  "start": 10.18,
-  "end": 10.6,
-  "match": 1.0,
-  "w": "dibuka",
-  "s": 10.18,
-  "e": 10.6
- },
- {
-  "word": "dong!\"",
-  "start": 10.64,
-  "end": 10.98,
-  "match": 1.0,
-  "w": "dong!\"",
-  "s": 10.64,
-  "e": 10.98
- },
- {
-  "word": "seru",
-  "start": 11.32,
-  "end": 11.54,
-  "match": 1.0,
-  "w": "seru",
-  "s": 11.32,
-  "e": 11.54
- },
- {
-  "word": "Bu",
-  "start": 11.56,
-  "end": 11.68,
-  "match": 1.0,
-  "w": "Bu",
-  "s": 11.56,
-  "e": 11.68
- },
- {
-  "word": "Tini.",
-  "start": 11.7,
-  "end": 12.0,
-  "match": 1.0,
-  "w": "Tini.",
-  "s": 11.7,
-  "e": 12.0
- },
- {
-  "word": "Nenek",
-  "start": 13.3,
-  "end": 13.6,
-  "match": 1.0,
-  "w": "Nenek",
-  "s": 13.3,
-  "e": 13.6
- },
- {
-  "word": "hanya",
-  "start": 13.6,
-  "end": 13.8,
-  "match": 1.0,
-  "w": "hanya",
-  "s": 13.6,
-  "e": 13.8
- },
- {
-  "word": "tersenyum,",
-  "start": 13.84,
-  "end": 14.44,
-  "match": 1.0,
-  "w": "tersenyum,",
-  "s": 13.84,
-  "e": 14.44
- },
- {
-  "word": "berlari",
-  "start": 14.7,
-  "end": 15.06,
-  "match": 1.0,
-  "w": "berlari",
-  "s": 14.7,
-  "e": 15.06
- },
- {
-  "word": "kecil",
-  "start": 15.1,
-  "end": 15.48,
-  "match": 1.0,
-  "w": "kecil",
-  "s": 15.1,
-  "e": 15.48
- },
- {
-  "word": "dengan",
-  "start": 15.52,
-  "end": 15.74,
-  "match": 1.0,
-  "w": "dengan",
-  "s": 15.52,
-  "e": 15.74
- },
- {
-  "word": "payung",
-  "start": 15.82,
-  "end": 16.08,
-  "match": 0.67,
-  "w": "payung",
-  "s": 15.82,
-  "e": 16.08
- },
- {
-  "word": "tertutup.",
-  "start": 16.2,
-  "end": 16.66,
-  "match": 0.88,
-  "w": "tertutup.",
-  "s": 16.2,
-  "e": 16.66
- },
- {
-  "word": "Pak",
-  "start": 17.25,
-  "end": 17.37,
-  "match": 0.67,
-  "w": "Pak",
-  "s": 17.25,
-  "e": 17.37
- },
- {
-  "word": "Anto,",
-  "start": 17.43,
-  "end": 17.73,
-  "match": 1.0,
-  "w": "Anto,",
-  "s": 17.43,
-  "e": 17.73
- },
- {
-  "word": "tukang",
-  "start": 17.95,
-  "end": 18.25,
-  "match": 1.0,
-  "w": "tukang",
-  "s": 17.95,
-  "e": 18.25
- },
- {
-  "word": "ojek,",
-  "start": 18.29,
-  "end": 18.65,
-  "match": 1.0,
-  "w": "ojek,",
-  "s": 18.29,
-  "e": 18.65
- },
- {
-  "word": "menawarkan",
-  "start": 18.77,
-  "end": 19.31,
-  "match": 1.0,
-  "w": "menawarkan",
-  "s": 18.77,
-  "e": 19.31
- },
- {
-  "word": "jas",
-  "start": 19.35,
-  "end": 19.53,
-  "match": 1.0,
-  "w": "jas",
-  "s": 19.35,
-  "e": 19.53
- },
- {
-  "word": "hujan.",
-  "start": 19.53,
-  "end": 19.89,
-  "match": 1.0,
-  "w": "hujan.",
-  "s": 19.53,
-  "e": 19.89
- },
- {
-  "word": "Nenek",
-  "start": 20.37,
-  "end": 20.65,
-  "match": 1.0,
-  "w": "Nenek",
-  "s": 20.37,
-  "e": 20.65
- },
- {
-  "word": "menggeleng.",
-  "start": 20.67,
-  "end": 21.15,
-  "match": 1.0,
-  "w": "menggeleng.",
-  "s": 20.67,
-  "e": 21.15
- },
- {
-  "word": "Malamnya,",
-  "start": 22.15,
-  "end": 22.69,
-  "match": 1.0,
-  "w": "Malamnya,",
-  "s": 22.15,
-  "e": 22.69
- },
- {
-  "word": "aku",
-  "start": 23.23,
-  "end": 23.39,
-  "match": 1.0,
-  "w": "aku",
-  "s": 23.23,
-  "e": 23.39
- },
- {
-  "word": "bertanya,",
-  "start": 23.43,
-  "end": 23.91,
-  "match": 1.0,
-  "w": "bertanya,",
-  "s": 23.43,
-  "e": 23.91
- },
- {
-  "word": "\"Nek,",
-  "start": 24.55,
-  "end": 24.75,
-  "match": 1.0,
-  "w": "\"Nek,",
-  "s": 24.55,
-  "e": 24.75
- },
- {
-  "word": "payungnya",
-  "start": 25.11,
-  "end": 25.49,
-  "match": 0.78,
-  "w": "payungnya",
-  "s": 25.11,
-  "e": 25.49
- },
- {
-  "word": "rusak?\"",
-  "start": 25.53,
-  "end": 25.93,
-  "match": 1.0,
-  "w": "rusak?\"",
-  "s": 25.53,
-  "e": 25.93
- },
- {
-  "word": "\"Tidak",
-  "start": 26.63,
-  "end": 26.91,
-  "match": 1.0,
-  "w": "\"Tidak",
-  "s": 26.63,
-  "e": 26.91
- },
- {
-  "word": "rusak,\"",
-  "start": 26.95,
-  "end": 27.55,
-  "match": 1.0,
-  "w": "rusak,\"",
-  "s": 26.95,
-  "e": 27.55
- },
- {
-  "word": "jawab",
-  "start": 27.97,
-  "end": 28.25,
-  "match": 1.0,
-  "w": "jawab",
-  "s": 27.97,
-  "e": 28.25
- },
- {
-  "word": "Nenek",
-  "start": 28.29,
-  "end": 28.53,
-  "match": 1.0,
-  "w": "Nenek",
-  "s": 28.29,
-  "e": 28.53
- },
- {
-  "word": "pelan.",
-  "start": 28.57,
-  "end": 28.87,
-  "match": 1.0,
-  "w": "pelan.",
-  "s": 28.57,
-  "e": 28.87
- },
- {
-  "word": "Ia",
-  "start": 29.47,
-  "end": 29.61,
-  "match": 1.0,
-  "w": "Ia",
-  "s": 29.47,
-  "e": 29.61
- },
- {
-  "word": "menunjuk",
-  "start": 29.65,
-  "end": 30.03,
-  "match": 1.0,
-  "w": "menunjuk",
-  "s": 29.65,
-  "e": 30.03
- },
- {
-  "word": "foto",
-  "start": 30.05,
-  "end": 30.29,
-  "match": 1.0,
-  "w": "foto",
-  "s": 30.05,
-  "e": 30.29
- },
- {
-  "word": "Kakek",
-  "start": 30.35,
-  "end": 30.71,
-  "match": 1.0,
-  "w": "Kakek",
-  "s": 30.35,
-  "e": 30.71
- },
- {
-  "word": "di",
-  "start": 30.75,
-  "end": 30.85,
-  "match": 1.0,
-  "w": "di",
-  "s": 30.75,
-  "e": 30.85
- },
- {
-  "word": "dinding.",
-  "start": 30.85,
-  "end": 31.23,
-  "match": 1.0,
-  "w": "dinding.",
-  "s": 30.85,
-  "e": 31.23
- },
- {
-  "word": "\"Kakek",
-  "start": 32.44,
-  "end": 32.76,
-  "match": 1.0,
-  "w": "\"Kakek",
-  "s": 32.44,
-  "e": 32.76
- },
- {
-  "word": "berpesan,",
-  "start": 32.78,
-  "end": 33.38,
-  "match": 1.0,
-  "w": "berpesan,",
-  "s": 32.78,
-  "e": 33.38
- },
- {
-  "word": "payung",
-  "start": 33.7,
-  "end": 34.02,
-  "match": 1.0,
-  "w": "payung",
-  "s": 33.7,
-  "e": 34.02
- },
- {
-  "word": "ini",
-  "start": 34.06,
-  "end": 34.26,
-  "match": 1.0,
-  "w": "ini",
-  "s": 34.06,
-  "e": 34.26
- },
- {
-  "word": "hanya",
-  "start": 34.32,
-  "end": 34.52,
-  "match": 1.0,
-  "w": "hanya",
-  "s": 34.32,
-  "e": 34.52
- },
- {
-  "word": "dibuka",
-  "start": 34.56,
-  "end": 35.0,
-  "match": 1.0,
-  "w": "dibuka",
-  "s": 34.56,
-  "e": 35.0
- },
- {
-  "word": "untuk",
-  "start": 35.06,
-  "end": 35.26,
-  "match": 1.0,
-  "w": "untuk",
-  "s": 35.06,
-  "e": 35.26
- },
- {
-  "word": "berdua.\"",
-  "start": 35.28,
-  "end": 35.72,
-  "match": 1.0,
-  "w": "berdua.\"",
-  "s": 35.28,
-  "e": 35.72
- },
- {
-  "word": "Ibu",
-  "start": 37.12,
-  "end": 37.3,
-  "match": 1.0,
-  "w": "Ibu",
-  "s": 37.12,
-  "e": 37.3
- },
- {
-  "word": "menunduk,",
-  "start": 37.36,
-  "end": 37.9,
-  "match": 1.0,
-  "w": "menunduk,",
-  "s": 37.36,
-  "e": 37.9
- },
- {
-  "word": "mengaduk",
-  "start": 38.2,
-  "end": 38.64,
-  "match": 1.0,
-  "w": "mengaduk",
-  "s": 38.2,
-  "e": 38.64
- },
- {
-  "word": "tehnya",
-  "start": 38.68,
-  "end": 38.98,
-  "match": 1.0,
-  "w": "tehnya",
-  "s": 38.68,
-  "e": 38.98
- },
- {
-  "word": "pelan.",
-  "start": 39.02,
-  "end": 39.34,
-  "match": 1.0,
-  "w": "pelan.",
-  "s": 39.02,
-  "e": 39.34
- },
- {
-  "word": "Sejak",
-  "start": 40.02,
-  "end": 40.34,
-  "match": 1.0,
-  "w": "Sejak",
-  "s": 40.02,
-  "e": 40.34
- },
- {
-  "word": "Kakek",
-  "start": 40.36,
-  "end": 40.64,
-  "match": 1.0,
-  "w": "Kakek",
-  "s": 40.36,
-  "e": 40.64
- },
- {
-  "word": "pergi,",
-  "start": 40.66,
-  "end": 41.04,
-  "match": 1.0,
-  "w": "pergi,",
-  "s": 40.66,
-  "e": 41.04
- },
- {
-  "word": "Nenek",
-  "start": 41.7,
-  "end": 42.04,
-  "match": 1.0,
-  "w": "Nenek",
-  "s": 41.7,
-  "e": 42.04
- },
- {
-  "word": "memilih",
-  "start": 42.06,
-  "end": 42.4,
-  "match": 1.0,
-  "w": "memilih",
-  "s": 42.06,
-  "e": 42.4
- },
- {
-  "word": "basah.",
-  "start": 42.44,
-  "end": 42.9,
-  "match": 1.0,
-  "w": "basah.",
-  "s": 42.44,
-  "e": 42.9
- },
- {
-  "word": "Esoknya,",
-  "start": 43.89,
-  "end": 44.33,
-  "match": 1.0,
-  "w": "Esoknya,",
-  "s": 43.89,
-  "e": 44.33
- },
- {
-  "word": "hujan",
-  "start": 44.63,
-  "end": 44.99,
-  "match": 1.0,
-  "w": "hujan",
-  "s": 44.63,
-  "e": 44.99
- },
- {
-  "word": "turun",
-  "start": 45.01,
-  "end": 45.25,
-  "match": 1.0,
-  "w": "turun",
-  "s": 45.01,
-  "e": 45.25
- },
- {
-  "word": "lagi",
-  "start": 45.29,
-  "end": 45.55,
-  "match": 1.0,
-  "w": "lagi",
-  "s": 45.29,
-  "e": 45.55
- },
- {
-  "word": "di",
-  "start": 45.59,
-  "end": 45.69,
-  "match": 1.0,
-  "w": "di",
-  "s": 45.59,
-  "e": 45.69
- },
- {
-  "word": "halte.",
-  "start": 45.71,
-  "end": 46.03,
-  "match": 1.0,
-  "w": "halte.",
-  "s": 45.71,
-  "e": 46.03
- },
- {
-  "word": "Nenek",
-  "start": 46.63,
-  "end": 46.93,
-  "match": 1.0,
-  "w": "Nenek",
-  "s": 46.63,
-  "e": 46.93
- },
- {
-  "word": "berdiri",
-  "start": 46.93,
-  "end": 47.31,
-  "match": 1.0,
-  "w": "berdiri",
-  "s": 46.93,
-  "e": 47.31
- },
- {
-  "word": "sendirian,",
-  "start": 47.35,
-  "end": 47.91,
-  "match": 1.0,
-  "w": "sendirian,",
-  "s": 47.35,
-  "e": 47.91
- },
- {
-  "word": "payungnya",
-  "start": 48.21,
-  "end": 48.65,
-  "match": 0.78,
-  "w": "payungnya",
-  "s": 48.21,
-  "e": 48.65
- },
- {
-  "word": "terkatup.",
-  "start": 48.69,
-  "end": 49.19,
-  "match": 1.0,
-  "w": "terkatup.",
-  "s": 48.69,
-  "e": 49.19
- },
- {
-  "word": "Aku",
-  "start": 49.77,
-  "end": 49.93,
-  "match": 1.0,
-  "w": "Aku",
-  "s": 49.77,
-  "e": 49.93
- },
- {
-  "word": "berlari",
-  "start": 49.97,
-  "end": 50.39,
-  "match": 1.0,
-  "w": "berlari",
-  "s": 49.97,
-  "e": 50.39
- },
- {
-  "word": "menggandeng",
-  "start": 50.43,
-  "end": 50.81,
-  "match": 1.0,
-  "w": "menggandeng",
-  "s": 50.43,
-  "e": 50.81
- },
- {
-  "word": "tangannya.",
-  "start": 50.83,
-  "end": 51.23,
-  "match": 1.0,
-  "w": "tangannya.",
-  "s": 50.83,
-  "e": 51.23
- },
- {
-  "word": "\"Nek,",
-  "start": 51.83,
-  "end": 52.03,
-  "match": 1.0,
-  "w": "\"Nek,",
-  "s": 51.83,
-  "e": 52.03
- },
- {
-  "word": "sekarang",
-  "start": 52.43,
-  "end": 52.79,
-  "match": 1.0,
-  "w": "sekarang",
-  "s": 52.43,
-  "e": 52.79
- },
- {
-  "word": "kita",
-  "start": 52.81,
-  "end": 52.97,
-  "match": 1.0,
-  "w": "kita",
-  "s": 52.81,
-  "e": 52.97
- },
- {
-  "word": "berdua.\"",
-  "start": 53.01,
-  "end": 53.43,
-  "match": 1.0,
-  "w": "berdua.\"",
-  "s": 53.01,
-  "e": 53.43
- },
- {
-  "word": "Nenek",
-  "start": 54.75,
-  "end": 55.01,
-  "match": 1.0,
-  "w": "Nenek",
-  "s": 54.75,
-  "e": 55.01
- },
- {
-  "word": "tertawa,",
-  "start": 55.03,
-  "end": 55.59,
-  "match": 1.0,
-  "w": "tertawa,",
-  "s": 55.03,
-  "e": 55.59
- },
- {
-  "word": "matanya",
-  "start": 55.91,
-  "end": 56.37,
-  "match": 1.0,
-  "w": "matanya",
-  "s": 55.91,
-  "e": 56.37
- },
- {
-  "word": "berkaca-kaca.",
-  "start": 56.39,
-  "end": 57.13,
-  "match": 1.0,
-  "w": "berkaca-kaca.",
-  "s": 56.39,
-  "e": 57.13
- },
- {
-  "word": "Klik.",
-  "start": 58.24,
-  "end": 58.5,
-  "match": 1.0,
-  "w": "Klik.",
-  "s": 58.24,
-  "e": 58.5
- },
- {
-  "word": "Payung",
-  "start": 59.1,
-  "end": 59.38,
-  "match": 1.0,
-  "w": "Payung",
-  "s": 59.1,
-  "e": 59.38
- },
- {
-  "word": "hijau",
-  "start": 59.38,
-  "end": 59.66,
-  "match": 1.0,
-  "w": "hijau",
-  "s": 59.38,
-  "e": 59.66
- },
- {
-  "word": "itu",
-  "start": 59.72,
-  "end": 59.94,
-  "match": 1.0,
-  "w": "itu",
-  "s": 59.72,
-  "e": 59.94
- },
- {
-  "word": "akhirnya",
-  "start": 60.08,
-  "end": 60.5,
-  "match": 1.0,
-  "w": "akhirnya",
-  "s": 60.08,
-  "e": 60.5
- },
- {
-  "word": "terbuka.",
-  "start": 60.54,
-  "end": 61.04,
-  "match": 1.0,
-  "w": "terbuka.",
-  "s": 60.54,
-  "e": 61.04
- },
- {
-  "word": "Di",
-  "start": 62.04,
-  "end": 62.14,
+  "word": "punya",
+  "start": 3.34,
+  "end": 3.72,
   "match": 1.0,
-  "w": "Di",
-  "s": 62.04,
-  "e": 62.14
+  "w": "punya",
+  "s": 3.34,
+  "e": 3.72
  },
  {
-  "word": "bawahnya,",
-  "start": 62.18,
-  "end": 62.7,
+  "word": "tabungan.",
+  "start": 3.88,
+  "end": 4.38,
   "match": 1.0,
-  "w": "bawahnya,",
-  "s": 62.18,
-  "e": 62.7
+  "w": "tabungan.",
+  "s": 3.88,
+  "e": 4.38
  },
  {
-  "word": "kami",
-  "start": 63.22,
-  "end": 63.46,
+  "word": "Setiap",
+  "start": 5.56,
+  "end": 5.92,
   "match": 1.0,
-  "w": "kami",
-  "s": 63.22,
-  "e": 63.46
+  "w": "Setiap",
+  "s": 5.56,
+  "e": 5.92
  },
  {
   "word": "pulang",
-  "start": 63.52,
-  "end": 63.94,
+  "start": 5.94,
+  "end": 6.2,
   "match": 1.0,
   "w": "pulang",
-  "s": 63.52,
-  "e": 63.94
+  "s": 5.94,
+  "e": 6.2
  },
  {
-  "word": "tanpa",
-  "start": 64.3,
-  "end": 64.72,
+  "word": "sekolah,",
+  "start": 6.22,
+  "end": 6.64,
   "match": 1.0,
-  "w": "tanpa",
-  "s": 64.3,
-  "e": 64.72
+  "w": "sekolah,",
+  "s": 6.22,
+  "e": 6.64
  },
  {
-  "word": "setetes",
-  "start": 64.76,
-  "end": 65.18,
+  "word": "Rafi",
+  "start": 7.08,
+  "end": 7.38,
   "match": 1.0,
-  "w": "setetes",
-  "s": 64.76,
-  "e": 65.18
+  "w": "Rafi",
+  "s": 7.08,
+  "e": 7.38
  },
  {
-  "word": "pun",
-  "start": 65.22,
+  "word": "berlari",
+  "start": 7.46,
+  "end": 7.9,
+  "match": 1.0,
+  "w": "berlari",
+  "s": 7.46,
+  "e": 7.9
+ },
+ {
+  "word": "ke",
+  "start": 7.96,
+  "end": 8.06,
+  "match": 1.0,
+  "w": "ke",
+  "s": 7.96,
+  "e": 8.06
+ },
+ {
+  "word": "kebun",
+  "start": 8.08,
+  "end": 8.36,
+  "match": 1.0,
+  "w": "kebun",
+  "s": 8.08,
+  "e": 8.36
+ },
+ {
+  "word": "di",
+  "start": 8.4,
+  "end": 8.48,
+  "match": 1.0,
+  "w": "di",
+  "s": 8.4,
+  "e": 8.48
+ },
+ {
+  "word": "pinggir",
+  "start": 8.48,
+  "end": 8.78,
+  "match": 0.86,
+  "w": "pinggir",
+  "s": 8.48,
+  "e": 8.78
+ },
+ {
+  "word": "sungai.",
+  "start": 8.82,
+  "end": 9.16,
+  "match": 1.0,
+  "w": "sungai.",
+  "s": 8.82,
+  "e": 9.16
+ },
+ {
+  "word": "Ia",
+  "start": 9.86,
+  "end": 9.98,
+  "match": 1.0,
+  "w": "Ia",
+  "s": 9.86,
+  "e": 9.98
+ },
+ {
+  "word": "memasukkan",
+  "start": 10.02,
+  "end": 10.56,
+  "match": 0.9,
+  "w": "memasukkan",
+  "s": 10.02,
+  "e": 10.56
+ },
+ {
+  "word": "satu",
+  "start": 10.64,
+  "end": 10.92,
+  "match": 1.0,
+  "w": "satu",
+  "s": 10.64,
+  "e": 10.92
+ },
+ {
+  "word": "koin",
+  "start": 10.98,
+  "end": 11.3,
+  "match": 1.0,
+  "w": "koin",
+  "s": 10.98,
+  "e": 11.3
+ },
+ {
+  "word": "ke",
+  "start": 11.68,
+  "end": 11.78,
+  "match": 1.0,
+  "w": "ke",
+  "s": 11.68,
+  "e": 11.78
+ },
+ {
+  "word": "lubang",
+  "start": 11.8,
+  "end": 12.2,
+  "match": 1.0,
+  "w": "lubang",
+  "s": 11.8,
+  "e": 12.2
+ },
+ {
+  "word": "di",
+  "start": 12.24,
+  "end": 12.34,
+  "match": 1.0,
+  "w": "di",
+  "s": 12.24,
+  "e": 12.34
+ },
+ {
+  "word": "batang",
+  "start": 12.34,
+  "end": 12.64,
+  "match": 1.0,
+  "w": "batang",
+  "s": 12.34,
+  "e": 12.64
+ },
+ {
+  "word": "pohon",
+  "start": 12.68,
+  "end": 12.94,
+  "match": 1.0,
+  "w": "pohon",
+  "s": 12.68,
+  "e": 12.94
+ },
+ {
+  "word": "itu.",
+  "start": 12.98,
+  "end": 13.2,
+  "match": 1.0,
+  "w": "itu.",
+  "s": 12.98,
+  "e": 13.2
+ },
+ {
+  "word": "Teman-temannya",
+  "start": 13.98,
+  "end": 14.58,
+  "match": 1.0,
+  "w": "Teman-temannya",
+  "s": 13.98,
+  "e": 14.58
+ },
+ {
+  "word": "tertawa.",
+  "start": 14.6,
+  "end": 15.06,
+  "match": 1.0,
+  "w": "tertawa.",
+  "s": 14.6,
+  "e": 15.06
+ },
+ {
+  "word": "Pohon",
+  "start": 15.72,
+  "end": 16.0,
+  "match": 1.0,
+  "w": "Pohon",
+  "s": 15.72,
+  "e": 16.0
+ },
+ {
+  "word": "kok",
+  "start": 16.06,
+  "end": 16.16,
+  "match": 0.67,
+  "w": "kok",
+  "s": 16.06,
+  "e": 16.16
+ },
+ {
+  "word": "ditabungin?",
+  "start": 16.2,
+  "end": 17.0,
+  "match": 1.0,
+  "w": "ditabungin?",
+  "s": 16.2,
+  "e": 17.0
+ },
+ {
+  "word": "Bu",
+  "start": 17.83,
+  "end": 17.93,
+  "match": 1.0,
+  "w": "Bu",
+  "s": 17.83,
+  "e": 17.93
+ },
+ {
+  "word": "Guru",
+  "start": 17.95,
+  "end": 18.17,
+  "match": 1.0,
+  "w": "Guru",
+  "s": 17.95,
+  "e": 18.17
+ },
+ {
+  "word": "menegurnya,",
+  "start": 18.21,
+  "end": 18.79,
+  "match": 1.0,
+  "w": "menegurnya,",
+  "s": 18.21,
+  "e": 18.79
+ },
+ {
+  "word": "uang",
+  "start": 19.81,
+  "end": 20.01,
+  "match": 1.0,
+  "w": "uang",
+  "s": 19.81,
+  "e": 20.01
+ },
+ {
+  "word": "jajan",
+  "start": 20.05,
+  "end": 20.35,
+  "match": 1.0,
+  "w": "jajan",
+  "s": 20.05,
+  "e": 20.35
+ },
+ {
+  "word": "itu",
+  "start": 20.41,
+  "end": 20.65,
+  "match": 1.0,
+  "w": "itu",
+  "s": 20.41,
+  "e": 20.65
+ },
+ {
+  "word": "buat",
+  "start": 20.77,
+  "end": 20.99,
+  "match": 1.0,
+  "w": "buat",
+  "s": 20.77,
+  "e": 20.99
+ },
+ {
+  "word": "makan.",
+  "start": 21.03,
+  "end": 21.49,
+  "match": 1.0,
+  "w": "makan.",
+  "s": 21.03,
+  "e": 21.49
+ },
+ {
+  "word": "Pak",
+  "start": 22.45,
+  "end": 22.61,
+  "match": 1.0,
+  "w": "Pak",
+  "s": 22.45,
+  "e": 22.61
+ },
+ {
+  "word": "Darto",
+  "start": 22.63,
+  "end": 22.99,
+  "match": 1.0,
+  "w": "Darto",
+  "s": 22.63,
+  "e": 22.99
+ },
+ {
+  "word": "di",
+  "start": 23.07,
+  "end": 23.17,
+  "match": 1.0,
+  "w": "di",
+  "s": 23.07,
+  "e": 23.17
+ },
+ {
+  "word": "bengkel",
+  "start": 23.17,
+  "end": 23.41,
+  "match": 0.86,
+  "w": "bengkel",
+  "s": 23.17,
+  "e": 23.41
+ },
+ {
+  "word": "sepeda",
+  "start": 23.53,
+  "end": 23.85,
+  "match": 0.83,
+  "w": "sepeda",
+  "s": 23.53,
+  "e": 23.85
+ },
+ {
+  "word": "bilang,",
+  "start": 23.89,
+  "end": 24.23,
+  "match": 1.0,
+  "w": "bilang,",
+  "s": 23.89,
+  "e": 24.23
+ },
+ {
+  "word": "kumpulkan",
+  "start": 24.81,
+  "end": 25.29,
+  "match": 1.0,
+  "w": "kumpulkan",
+  "s": 24.81,
+  "e": 25.29
+ },
+ {
+  "word": "saja",
+  "start": 25.33,
+  "end": 25.63,
+  "match": 1.0,
+  "w": "saja",
+  "s": 25.33,
+  "e": 25.63
+ },
+ {
+  "word": "buat",
+  "start": 25.69,
+  "end": 25.87,
+  "match": 1.0,
+  "w": "buat",
+  "s": 25.69,
+  "e": 25.87
+ },
+ {
+  "word": "beli",
+  "start": 25.87,
+  "end": 26.05,
+  "match": 1.0,
+  "w": "beli",
+  "s": 25.87,
+  "e": 26.05
+ },
+ {
+  "word": "sepeda.",
+  "start": 26.07,
+  "end": 26.43,
+  "match": 0.83,
+  "w": "sepeda.",
+  "s": 26.07,
+  "e": 26.43
+ },
+ {
+  "word": "Rafi",
+  "start": 27.47,
+  "end": 27.73,
+  "match": 1.0,
+  "w": "Rafi",
+  "s": 27.47,
+  "e": 27.73
+ },
+ {
+  "word": "cuma",
+  "start": 27.77,
+  "end": 27.97,
+  "match": 1.0,
+  "w": "cuma",
+  "s": 27.77,
+  "e": 27.97
+ },
+ {
+  "word": "tersenyum,",
+  "start": 28.01,
+  "end": 28.49,
+  "match": 1.0,
+  "w": "tersenyum,",
+  "s": 28.01,
+  "e": 28.49
+ },
+ {
+  "word": "lalu",
+  "start": 28.97,
+  "end": 29.19,
+  "match": 1.0,
+  "w": "lalu",
+  "s": 28.97,
+  "e": 29.19
+ },
+ {
+  "word": "berlari",
+  "start": 29.25,
+  "end": 29.61,
+  "match": 1.0,
+  "w": "berlari",
+  "s": 29.25,
+  "e": 29.61
+ },
+ {
+  "word": "lagi",
+  "start": 29.65,
+  "end": 29.89,
+  "match": 1.0,
+  "w": "lagi",
+  "s": 29.65,
+  "e": 29.89
+ },
+ {
+  "word": "ke",
+  "start": 29.95,
+  "end": 30.05,
+  "match": 1.0,
+  "w": "ke",
+  "s": 29.95,
+  "e": 30.05
+ },
+ {
+  "word": "kebun.",
+  "start": 30.09,
+  "end": 30.43,
+  "match": 1.0,
+  "w": "kebun.",
+  "s": 30.09,
+  "e": 30.43
+ },
+ {
+  "word": "Dulu,",
+  "start": 31.46,
+  "end": 31.76,
+  "match": 1.0,
+  "w": "Dulu,",
+  "s": 31.46,
+  "e": 31.76
+ },
+ {
+  "word": "pohon",
+  "start": 32.28,
+  "end": 32.56,
+  "match": 1.0,
+  "w": "pohon",
+  "s": 32.28,
+  "e": 32.56
+ },
+ {
+  "word": "itu",
+  "start": 32.62,
+  "end": 32.82,
+  "match": 1.0,
+  "w": "itu",
+  "s": 32.62,
+  "e": 32.82
+ },
+ {
+  "word": "ditanam",
+  "start": 32.9,
+  "end": 33.34,
+  "match": 1.0,
+  "w": "ditanam",
+  "s": 32.9,
+  "e": 33.34
+ },
+ {
+  "word": "kakeknya.",
+  "start": 33.38,
+  "end": 33.84,
+  "match": 1.0,
+  "w": "kakeknya.",
+  "s": 33.38,
+  "e": 33.84
+ },
+ {
+  "word": "Setiap",
+  "start": 34.78,
+  "end": 35.12,
+  "match": 1.0,
+  "w": "Setiap",
+  "s": 34.78,
+  "e": 35.12
+ },
+ {
+  "word": "sore,",
+  "start": 35.18,
+  "end": 35.48,
+  "match": 1.0,
+  "w": "sore,",
+  "s": 35.18,
+  "e": 35.48
+ },
+ {
+  "word": "Kakek",
+  "start": 36.0,
+  "end": 36.4,
+  "match": 1.0,
+  "w": "Kakek",
+  "s": 36.0,
+  "e": 36.4
+ },
+ {
+  "word": "diam-diam",
+  "start": 36.46,
+  "end": 37.04,
+  "match": 1.0,
+  "w": "diam-diam",
+  "s": 36.46,
+  "e": 37.04
+ },
+ {
+  "word": "menyelipkan",
+  "start": 37.06,
+  "end": 37.6,
+  "match": 1.0,
+  "w": "menyelipkan",
+  "s": 37.06,
+  "e": 37.6
+ },
+ {
+  "word": "koin",
+  "start": 37.66,
+  "end": 37.96,
+  "match": 1.0,
+  "w": "koin",
+  "s": 37.66,
+  "e": 37.96
+ },
+ {
+  "word": "di",
+  "start": 38.0,
+  "end": 38.1,
+  "match": 1.0,
+  "w": "di",
+  "s": 38.0,
+  "e": 38.1
+ },
+ {
+  "word": "lubang",
+  "start": 38.1,
+  "end": 38.38,
+  "match": 1.0,
+  "w": "lubang",
+  "s": 38.1,
+  "e": 38.38
+ },
+ {
+  "word": "itu...",
+  "start": 38.42,
+  "end": 38.64,
+  "match": 1.0,
+  "w": "itu...",
+  "s": 38.42,
+  "e": 38.64
+ },
+ {
+  "word": "dan",
+  "start": 39.22,
+  "end": 39.36,
+  "match": 1.0,
+  "w": "dan",
+  "s": 39.22,
+  "e": 39.36
+ },
+ {
+  "word": "Rafi",
+  "start": 39.42,
+  "end": 39.64,
+  "match": 1.0,
+  "w": "Rafi",
+  "s": 39.42,
+  "e": 39.64
+ },
+ {
+  "word": "kecil",
+  "start": 39.7,
+  "end": 40.04,
+  "match": 1.0,
+  "w": "kecil",
+  "s": 39.7,
+  "e": 40.04
+ },
+ {
+  "word": "selalu",
+  "start": 40.28,
+  "end": 40.62,
+  "match": 1.0,
+  "w": "selalu",
+  "s": 40.28,
+  "e": 40.62
+ },
+ {
+  "word": "menemukannya,",
+  "start": 40.64,
+  "end": 41.3,
+  "match": 1.0,
+  "w": "menemukannya,",
+  "s": 40.64,
+  "e": 41.3
+ },
+ {
+  "word": "seperti",
+  "start": 41.72,
+  "end": 42.12,
+  "match": 1.0,
+  "w": "seperti",
+  "s": 41.72,
+  "e": 42.12
+ },
+ {
+  "word": "keajaiban.",
+  "start": 42.18,
+  "end": 42.86,
+  "match": 1.0,
+  "w": "keajaiban.",
+  "s": 42.18,
+  "e": 42.86
+ },
+ {
+  "word": "Sejak",
+  "start": 44.04,
+  "end": 44.32,
+  "match": 1.0,
+  "w": "Sejak",
+  "s": 44.04,
+  "e": 44.32
+ },
+ {
+  "word": "Kakek",
+  "start": 44.34,
+  "end": 44.6,
+  "match": 1.0,
+  "w": "Kakek",
+  "s": 44.34,
+  "e": 44.6
+ },
+ {
+  "word": "pergi,",
+  "start": 44.64,
+  "end": 44.96,
+  "match": 1.0,
+  "w": "pergi,",
+  "s": 44.64,
+  "e": 44.96
+ },
+ {
+  "word": "lubang",
+  "start": 45.66,
+  "end": 45.94,
+  "match": 1.0,
+  "w": "lubang",
+  "s": 45.66,
+  "e": 45.94
+ },
+ {
+  "word": "itu",
+  "start": 45.98,
+  "end": 46.12,
+  "match": 1.0,
+  "w": "itu",
+  "s": 45.98,
+  "e": 46.12
+ },
+ {
+  "word": "kosong.",
+  "start": 46.16,
+  "end": 46.58,
+  "match": 1.0,
+  "w": "kosong.",
+  "s": 46.16,
+  "e": 46.58
+ },
+ {
+  "word": "Sampai",
+  "start": 47.59,
+  "end": 47.99,
+  "match": 1.0,
+  "w": "Sampai",
+  "s": 47.59,
+  "e": 47.99
+ },
+ {
+  "word": "suatu",
+  "start": 48.03,
+  "end": 48.31,
+  "match": 1.0,
+  "w": "suatu",
+  "s": 48.03,
+  "e": 48.31
+ },
+ {
+  "word": "sore,",
+  "start": 48.33,
+  "end": 48.63,
+  "match": 1.0,
+  "w": "sore,",
+  "s": 48.33,
+  "e": 48.63
+ },
+ {
+  "word": "di",
+  "start": 49.01,
+  "end": 49.07,
+  "match": 0.5,
+  "w": "di",
+  "s": 49.01,
+  "e": 49.07
+ },
+ {
+  "word": "jalan",
+  "start": 49.11,
+  "end": 49.39,
+  "match": 1.0,
+  "w": "jalan",
+  "s": 49.11,
+  "e": 49.39
+ },
+ {
+  "word": "desa,",
+  "start": 49.41,
+  "end": 49.75,
+  "match": 1.0,
+  "w": "desa,",
+  "s": 49.41,
+  "e": 49.75
+ },
+ {
+  "word": "adiknya,",
+  "start": 50.31,
+  "end": 50.79,
+  "match": 1.0,
+  "w": "adiknya,",
+  "s": 50.31,
+  "e": 50.79
+ },
+ {
+  "word": "Nisa,",
+  "start": 51.09,
+  "end": 51.47,
+  "match": 1.0,
+  "w": "Nisa,",
+  "s": 51.09,
+  "e": 51.47
+ },
+ {
+  "word": "berlari",
+  "start": 51.93,
+  "end": 52.29,
+  "match": 1.0,
+  "w": "berlari",
+  "s": 51.93,
+  "e": 52.29
+ },
+ {
+  "word": "pulang",
+  "start": 52.33,
+  "end": 52.71,
+  "match": 1.0,
+  "w": "pulang",
+  "s": 52.33,
+  "e": 52.71
+ },
+ {
+  "word": "sambil",
+  "start": 52.89,
+  "end": 53.31,
+  "match": 1.0,
+  "w": "sambil",
+  "s": 52.89,
+  "e": 53.31
+ },
+ {
+  "word": "menggenggam",
+  "start": 53.37,
+  "end": 53.89,
+  "match": 1.0,
+  "w": "menggenggam",
+  "s": 53.37,
+  "e": 53.89
+ },
+ {
+  "word": "sesuatu.",
+  "start": 53.97,
+  "end": 54.55,
+  "match": 1.0,
+  "w": "sesuatu.",
+  "s": 53.97,
+  "e": 54.55
+ },
+ {
+  "word": "Kak!",
+  "start": 55.37,
+  "end": 55.53,
+  "match": 0.67,
+  "w": "Kak!",
+  "s": 55.37,
+  "e": 55.53
+ },
+ {
+  "word": "Pohon",
+  "start": 55.99,
+  "end": 56.25,
+  "match": 1.0,
+  "w": "Pohon",
+  "s": 55.99,
+  "e": 56.25
+ },
+ {
+  "word": "kelapa",
+  "start": 56.27,
+  "end": 56.61,
+  "match": 1.0,
+  "w": "kelapa",
+  "s": 56.27,
+  "e": 56.61
+ },
+ {
+  "word": "ngasih",
+  "start": 56.65,
+  "end": 56.91,
+  "match": 1.0,
+  "w": "ngasih",
+  "s": 56.65,
+  "e": 56.91
+ },
+ {
+  "word": "aku",
+  "start": 56.93,
+  "end": 57.09,
+  "match": 1.0,
+  "w": "aku",
+  "s": 56.93,
+  "e": 57.09
+ },
+ {
+  "word": "koin!",
+  "start": 57.13,
+  "end": 57.55,
+  "match": 1.0,
+  "w": "koin!",
+  "s": 57.13,
+  "e": 57.55
+ },
+ {
+  "word": "Rafi",
+  "start": 58.49,
+  "end": 58.89,
+  "match": 1.0,
+  "w": "Rafi",
+  "s": 58.49,
+  "e": 58.89
+ },
+ {
+  "word": "pura-pura",
+  "start": 59.29,
+  "end": 59.75,
+  "match": 1.0,
+  "w": "pura-pura",
+  "s": 59.29,
+  "e": 59.75
+ },
+ {
+  "word": "kaget.",
+  "start": 59.79,
+  "end": 60.19,
+  "match": 1.0,
+  "w": "kaget.",
+  "s": 59.79,
+  "e": 60.19
+ },
+ {
+  "word": "Keajaiban",
+  "start": 60.85,
+  "end": 61.49,
+  "match": 0.89,
+  "w": "Keajaiban",
+  "s": 60.85,
+  "e": 61.49
+ },
+ {
+  "word": "itu",
+  "start": 61.51,
+  "end": 61.77,
+  "match": 1.0,
+  "w": "itu",
+  "s": 61.51,
+  "e": 61.77
+ },
+ {
+  "word": "sekarang",
+  "start": 62.44,
+  "end": 62.82,
+  "match": 1.0,
+  "w": "sekarang",
+  "s": 62.44,
+  "e": 62.82
+ },
+ {
+  "word": "punya",
+  "start": 62.84,
+  "end": 63.06,
+  "match": 1.0,
+  "w": "punya",
+  "s": 62.84,
+  "e": 63.06
+ },
+ {
+  "word": "penjaga",
+  "start": 63.08,
+  "end": 63.46,
+  "match": 1.0,
+  "w": "penjaga",
+  "s": 63.08,
+  "e": 63.46
+ },
+ {
+  "word": "baru.",
+  "start": 63.5,
+  "end": 63.88,
+  "match": 1.0,
+  "w": "baru.",
+  "s": 63.5,
+  "e": 63.88
+ },
+ {
+  "word": "Kalau",
+  "start": 65.14,
   "end": 65.36,
   "match": 1.0,
-  "w": "pun",
-  "s": 65.22,
+  "w": "Kalau",
+  "s": 65.14,
   "e": 65.36
  },
  {
-  "word": "basah.",
+  "word": "kamu",
   "start": 65.4,
-  "end": 65.8,
+  "end": 65.6,
   "match": 1.0,
-  "w": "basah.",
+  "w": "kamu",
   "s": 65.4,
-  "e": 65.8
+  "e": 65.6
+ },
+ {
+  "word": "juga",
+  "start": 65.66,
+  "end": 65.9,
+  "match": 1.0,
+  "w": "juga",
+  "s": 65.66,
+  "e": 65.9
+ },
+ {
+  "word": "punya",
+  "start": 65.94,
+  "end": 66.16,
+  "match": 1.0,
+  "w": "punya",
+  "s": 65.94,
+  "e": 66.16
+ },
+ {
+  "word": "kenangan",
+  "start": 66.18,
+  "end": 66.5,
+  "match": 1.0,
+  "w": "kenangan",
+  "s": 66.18,
+  "e": 66.5
+ },
+ {
+  "word": "seperti",
+  "start": 66.54,
+  "end": 66.88,
+  "match": 1.0,
+  "w": "seperti",
+  "s": 66.54,
+  "e": 66.88
+ },
+ {
+  "word": "ini,",
+  "start": 66.92,
+  "end": 67.14,
+  "match": 1.0,
+  "w": "ini,",
+  "s": 66.92,
+  "e": 67.14
+ },
+ {
+  "word": "ceritakan",
+  "start": 67.64,
+  "end": 68.16,
+  "match": 1.0,
+  "w": "ceritakan",
+  "s": 67.64,
+  "e": 68.16
+ },
+ {
+  "word": "di",
+  "start": 68.18,
+  "end": 68.26,
+  "match": 1.0,
+  "w": "di",
+  "s": 68.18,
+  "e": 68.26
+ },
+ {
+  "word": "kolom",
+  "start": 68.28,
+  "end": 68.5,
+  "match": 1.0,
+  "w": "kolom",
+  "s": 68.28,
+  "e": 68.5
+ },
+ {
+  "word": "komentar.",
+  "start": 68.54,
+  "end": 69.06,
+  "match": 1.0,
+  "w": "komentar.",
+  "s": 68.54,
+  "e": 69.06
+ },
+ {
+  "word": "Jangan",
+  "start": 69.68,
+  "end": 69.92,
+  "match": 1.0,
+  "w": "Jangan",
+  "s": 69.68,
+  "e": 69.92
+ },
+ {
+  "word": "lupa",
+  "start": 69.98,
+  "end": 70.16,
+  "match": 0.75,
+  "w": "lupa",
+  "s": 69.98,
+  "e": 70.16
+ },
+ {
+  "word": "like,",
+  "start": 70.22,
+  "end": 70.52,
+  "match": 0.75,
+  "w": "like,",
+  "s": 70.22,
+  "e": 70.52
+ },
+ {
+  "word": "subscribe,",
+  "start": 70.76,
+  "end": 71.34,
+  "match": 0.78,
+  "w": "subscribe,",
+  "s": 70.76,
+  "e": 71.34
+ },
+ {
+  "word": "dan",
+  "start": 71.46,
+  "end": 71.62,
+  "match": 1.0,
+  "w": "dan",
+  "s": 71.46,
+  "e": 71.62
+ },
+ {
+  "word": "follow,",
+  "start": 71.68,
+  "end": 71.96,
+  "match": 0.67,
+  "w": "follow,",
+  "s": 71.68,
+  "e": 71.96
+ },
+ {
+  "word": "ya!",
+  "start": 72.06,
+  "end": 72.18,
+  "match": 1.0,
+  "w": "ya!",
+  "s": 72.06,
+  "e": 72.18
  }
 ]
