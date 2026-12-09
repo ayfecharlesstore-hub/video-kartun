@@ -1,6 +1,7 @@
 // "Lampu Menara yang Dinyalakan Siang Hari". Tokoh dan efek gambar per waktu: stage(t) mengembalikan kartu tokoh dan efek.
 import { Pen, bodyFront, fxContact, Outfit, FrontOpts } from "../bridge/toon";
 import type { Place, FxPlace } from "../bridge/cast";
+import TALK from "./talk.json";
 import { shotAt, span, clamp01, lerp, V3, Cam, OXS, OXB, OXD, OXT, GAL_Y, PIER_Y, kakekX, kakekStairX, stairY, boatPos } from "./story";
 
 // ---- enam tokoh, masing-masing beda bentuk, rambut/penutup kepala, dan pakaian ----
@@ -43,6 +44,13 @@ const front = (cam: Cam, who: string, o: Outfit, x: number, y: number, z: number
 
 const contact = (x: number, y: number, z: number, w: number): FxPlace => ({ key: "c|blob|", cw: 128, ch: 128, draw: (p) => fxContact(p, "#6a5a6c"), x, y: y + 0.006, z, w, h: w * 0.45, flat: true });
 
+/** mulut berbicara menurut suara asli (bukaan dan bentuk per frame) selama tokoh itu berbicara antara a dan b detik */
+const speak = (t: number, a: number, b: number): FrontOpts => {
+  if (t < a || t > b) return {};
+  const i = Math.max(0, Math.min(TALK.say.length - 1, Math.round(t * 30)));
+  return { say: TALK.say[i], shape: TALK.shape[i], headTilt: (TALK.say[i] - 0.4) * -3 };
+};
+
 // ---------------- panggung ----------------
 const D = OXD, B = OXB, S = OXS, T = OXT;
 export const stage = (t: number, cam: Cam): Stage => {
@@ -55,14 +63,14 @@ export const stage = (t: number, cam: Cam): Stage => {
 
   // ---- warung nasi: semua orang menertawakan ----
   if (id === "warung") {
-    add(front(cam, "warsih", WARSIH, D - 1.0, 0, -1.8, { facing: 1, look: 1, expr: talk(t, "laugh", "grin", 4), headTilt: sway(8, 5) }, 21, t, 0.7), 0.6);
-    add(front(cam, "ujang", UJANG, D + 0.4, 0, -1.1, { facing: -1, look: -1, expr: talk(t, "laugh", "grin", 5), armR: reach(D + 0.4, 0, -1.1, [D + 0.75, 0.85, -0.9]), headTilt: sway(9, 6), tilt: sway(9, 3) }, 22, t, 0.3), 0.8);
+    add(front(cam, "warsih", WARSIH, D - 1.0, 0, -1.8, { facing: 1, look: 1, expr: "laugh", headTilt: sway(8, 5) }, 21, t, 0.7), 0.6);
+    add(front(cam, "ujang", UJANG, D + 0.4, 0, -1.1, { facing: -1, look: -1, expr: "laugh", armR: reach(D + 0.4, 0, -1.1, [D + 0.75, 0.85, -0.9]), headTilt: sway(9, 6), tilt: sway(9, 3) }, 22, t, 0.3), 0.8);
     add(front(cam, "dodi", DODI, D + 1.6, 0, -0.5, { facing: -1, look: -1, expr: "laugh", headTilt: -sway(7, 5) }, 23, t, 1.1), 0.5);
   }
   if (id === "ujung") {
     const pt = 0.06 * Math.sin(t * 3);
     add(front(cam, "warsih", WARSIH, D - 0.7, 0, -1.9, { facing: 1, look: 1, expr: "grin", headTilt: sway(6, 4) }, 21, t, 0.7), 0.6);
-    add(front(cam, "ujang", UJANG, D + 0.6, 0, -1.6, { facing: 0, look: -1, expr: talk(t, "grin", "smile_closed", 4.5), armR: reach(D + 0.6, 0, -1.6, [D + 1.05, 2.15 + pt, -1.5]), headTilt: -4 + sway(5, 3) }, 22, t, 0.3), 0.8);
+    add(front(cam, "ujang", UJANG, D + 0.6, 0, -1.6, { facing: 0, look: -1, expr: "grin", armR: reach(D + 0.6, 0, -1.6, [D + 1.05, 2.15 + pt, -1.5]), ...speak(t, 7.5, 9.9), headTilt: -4 + sway(5, 3) + (speak(t, 7.5, 9.9).headTilt ?? 0) }, 22, t, 0.3), 0.8);
     add(front(cam, "dodi", DODI, D + 1.6, 0, -0.8, { facing: -1, look: -1, expr: "smile", headTilt: sway(6, 4) }, 23, t, 1.1), 0.5);
   }
   // ---- Kakek berjalan ke menara ----
@@ -74,7 +82,7 @@ export const stage = (t: number, cam: Cam): Stage => {
     if (t < 14.75) add(front(cam, "kakek", KAKEK, -0.05, 0, -1.0, { facing: 0, look: 0, expr: "smile_closed", armR: reach(-0.05, 0, -1.0, [0.38, 1.1, -1.95]), headTilt: sway(2, 3) }, 16, t, 0.9), 0.8);
   }
   if (id === "tanya") {
-    add(front(cam, "dina", DINA, -0.55, 0, -0.1, { facing: 1, look: 1, expr: t < 18.1 ? talk(t, "smile", "nervous", 4) : "smile_closed", headTilt: 4 + sway(3, 2) }, 24, t, 0.5), 0.5);
+    add(front(cam, "dina", DINA, -0.55, 0, -0.1, { facing: 1, look: 1, expr: "smile_closed", ...speak(t, 16.0, 18.0), headTilt: 4 + sway(3, 2) }, 24, t, 0.5), 0.5);
     add(front(cam, "kakek", KAKEK, 0.85, 0, -0.4, { facing: -1, look: -1, expr: "smile_closed", headTilt: -3 }, 16, t, 0.9), 0.8);
   }
   if (id === "laut") {
@@ -106,7 +114,7 @@ export const stage = (t: number, cam: Cam): Stage => {
     add(front(cam, "haji", HAJI, B, PIER_Y, -7.0, { facing: 0, look: 0, expr: "tender", headTilt: 4 + sway(1.5, 2) }, 25, t, 1.3), 0.9);
   }
   if (id === "kalau") {
-    add(front(cam, "haji", HAJI, B, PIER_Y, -7.0, { facing: 0, look: 0, expr: talk(t, "tender", "relief", 4), armL: reach(B, PIER_Y, -7.0, [B + 0.18, PIER_Y + 1.05, -6.9]), headTilt: 5 + sway(3, 3) }, 25, t, 1.3), 0.9);
+    add(front(cam, "haji", HAJI, B, PIER_Y, -7.0, { facing: 0, look: 0, expr: "tender", armL: reach(B, PIER_Y, -7.0, [B + 0.18, PIER_Y + 1.05, -6.9]), ...speak(t, 45.1, 48.8), headTilt: 5 + sway(3, 3) + (speak(t, 45.1, 48.8).headTilt ?? 0) }, 25, t, 1.3), 0.9);
   }
   // ---- Kakek tersenyum ----
   if (id === "senyum") {
@@ -119,7 +127,7 @@ export const stage = (t: number, cam: Cam): Stage => {
   }
   // ---- ajakan: Dina dan Kakek memandang lampu ----
   if (id === "ajakan") {
-    add(front(cam, "dina", DINA, -0.3, 0, 0.5, { facing: 1, look: 1, expr: "smile", headTilt: 6 + sway(1.6, 2) }, 24, t, 0.5), 0.5);
+    add(front(cam, "dina", DINA, -0.3, 0, 0.5, { facing: 1, look: 1, expr: "smile", ...speak(t, 62.0, 68.6), headTilt: 6 + sway(1.6, 2) }, 24, t, 0.5), 0.5);
     add(front(cam, "kakek", KAKEK, 0.7, 0, 0.5, { facing: -1, look: -1, expr: "smile_closed", headTilt: -4 }, 16, t, 0.9), 0.8);
   }
   return out;

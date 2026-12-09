@@ -312,10 +312,19 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
   }
 };
 
+/** mulut berbicara: bukaan say 0..1 (tinggi), shape -1 bulat (u, o) .. 0 (a) .. 1 lebar (i, e) dengan deretan gigi */
+const openMouth = (p: Pen, mx: number, my: number, u: number, say: number, shape: number) => {
+  const ry = (1.8 + 9.5 * say) * u, rx = (7.5 + 4.5 * shape - 1.5 * say) * u;
+  p.ell(mx, my + ry * 0.25, rx, ry, MOUTH, 2.8 * u);
+  if (shape > 0.3 && say > 0.2) p.clip([[mx - rx, my + ry * 0.25 - ry], [mx + rx, my + ry * 0.25 - ry], [mx + rx, my + ry * 0.25 - ry + 3.4 * u], [mx - rx, my + ry * 0.25 - ry + 3.4 * u]], () => p.ell(mx, my + ry * 0.25, rx, ry, WHITE, 0));
+  if (ry > 6 * u) p.ell(mx + u, my + ry * 0.75, 0.5 * rx, 0.34 * ry, TONGUE, 0);
+  p.ell(mx, my + ry * 0.25, rx, ry, null, 2.8 * u);
+};
+
 /** face v2 (front / 3-4). u = 1 % of the head path width W. Eyes 26u apart on the centre line, brows 20u up, mouth 20u
  *  down, everything slid toward the facing side. No blush, no catchlights. */
 const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing: number, look: number, lid: number, brim: boolean,
-  skin: string, moustache?: string, stout = false, glasses?: string) => {
+  skin: string, moustache?: string, stout = false, glasses?: string, say = 0, shape = 0) => {
   const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
   const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
   for (const side of [-1, 1]) {
@@ -332,7 +341,7 @@ const faceFront = (p: Pen, cx: number, cy: number, W: number, expr: Expr, facing
     p.stroke([[fx - ex + 10.5 * u, ey - 1 * u], [fx + ex - 10.5 * u, ey - 1 * u]], 2.2 * u, glasses);
   }
   const mx = cx + 8 * u * facing, my = cy + 20 * u;
-  mouth(p, F.mouth, mx, my, u);
+  if (say > 0.08) openMouth(p, mx, my, u, say, shape); else mouth(p, F.mouth, mx, my, u);
   if (moustache) for (const s of [-1, 1])
     taper(p, [mx + s * 1.5 * u, cy + 12.5 * u], [mx + s * (stout ? 19 : 15) * u, cy + (stout ? 10.5 : 15) * u], stout ? 5.5 * u : 4.5 * u, 1.6 * u, moustache);
   if (expr === "nervous") p.ell(cx + 40 * u * (facing || 1), cy - 22 * u, 3 * u, 5 * u, "#9fd4ff", 2 * u);
@@ -526,6 +535,8 @@ export type FrontOpts = {
   light?: number; facing?: -1 | 0 | 1; seed?: number;
   /** posisi tangan (koordinat desain) untuk lengan kiri (l) / kanan (r) layar; menggantikan lengan bawaan */
   armL?: [number, number]; armR?: [number, number];
+  /** mulut berbicara: bukaan 0..1 dan bentuk -1 (bulat) .. 1 (lebar); di bawah 0,08 memakai mulut ekspresi */
+  say?: number; shape?: number;
 };
 
 /** tinggi dudukan kursi dalam satuan desain (0.45 m) */
@@ -756,7 +767,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.inkRing(hp, ow, thick);
   hatOn(p, o, hp, H, 300, hc, light, seed, facing, false);
   const brim = !!o.hat && !["hair", "bonnet", "cap", "sanggul", "peci", "kerudung", "kuncir", "panjang", "keriting"].includes(o.hat);
-  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", o.glasses);
+  faceFront(p, 300, hc, W, expr, facing, look, lid, brim, skin, o.moustache, o.build === "stout", o.glasses, opts.say ?? 0, opts.shape ?? 0);
   if (prop === "payung_buka") { // kubah payung di atas kepala, gagang ke tangan
     p.rot = null;
     const [hx, hy] = arms[1].pts[2], R = 205, cxd = 300 + 0.5 * (hx - 300), rim = crown - 0.12 * HH, ap = rim - 0.62 * HH;
